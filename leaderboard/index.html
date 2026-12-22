@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Top 50 Leaderboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=DM+Sans:wght@700&family=Inter:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/odometer.js/0.4.8/themes/odometer-theme-default.min.css" />
+  </head>
+  <body>
+    <div class="frame" id="frame">
+      <header class="header">
+        <div class="title-block">
+          <div class="title"><b>FYSC</b> TOP 50 LEADERBOARD</div>
+          <div class="title-sub">
+            <div class="title-tag">SEASON 7 &middot; LIVE RANKINGS</div>
+          </div>
+        </div>
+        <div class="stats" id="header-stats">
+          <div class="stats-line">
+            <span id="stat-channels">--</span> CHANNELS<span class="sep">|</span><span id="stat-total">--</span> TOTAL SUBSCRIBERS
+          </div>
+          <div class="ticker-row">
+            <div class="ticker"><div class="ticker-track" id="ticker-track"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid-wrap" id="grid-wrap">
+        <div class="grid" id="grid"></div>
+      </div>
+
+      <!-- Alternates between the fastest growing row and the battle bar,
+           like scene_main.html's bottom-stage. -->
+      <div class="bottom-stage">
+        <div class="panel is-active" id="panel-fastest">
+          <div class="fastest-label">FASTEST GROWING CHANNELS</div>
+          <div class="fastest-row" id="growth-list"></div>
+        </div>
+        <div class="panel" id="panel-battle">
+          <div class="battle">
+            <div class="battle-side" id="battle-upper">
+              <div class="rank-box"><h4 class="rank-text"></h4></div>
+              <img class="battle-avatar" alt="" referrerpolicy="no-referrer" hidden />
+              <div class="battle-info">
+                <div class="battle-name"></div>
+                <div class="battle-count"></div>
+              </div>
+            </div>
+            <div class="battle-gap">
+              <span class="gap-pill"><span class="gap-rank" id="gap-rank-upper"></span>SUB GAP<span class="gap-rank" id="gap-rank-lower"></span></span>
+              <div class="battle-gap-count" id="gap-count"></div>
+            </div>
+            <div class="battle-side is-right" id="battle-lower">
+              <div class="battle-info">
+                <div class="battle-name"></div>
+                <div class="battle-count"></div>
+              </div>
+              <img class="battle-avatar" alt="" referrerpolicy="no-referrer" hidden />
+              <div class="rank-box"><h4 class="rank-text"></h4></div>
+            </div>
+            <div class="battle-eta">
+              <div class="eta-view">
+                <div class="eta-head">
+                  <span class="eta-label">ESTIMATED TIME UNTIL RANK CHANGE :</span>
+                </div>
+                <div class="eta-box"><b id="eta-d">--</b><small>DAY</small></div>
+                <div class="eta-box"><b id="eta-h">--</b><small>HRS</small></div>
+                <div class="eta-box"><b id="eta-m">--</b><small>MIN</small></div>
+                <div class="eta-box"><b id="eta-s">--</b><small>SEC</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="error" class="error" hidden></div>
+
+      <span id="battle-content" hidden></span>
+      <iframe
+        class="hidden-ncs-player"
+        title="NoCopyrightSounds playlist"
+        src="https://www.youtube.com/embed?listType=playlist&list=PL1rcvJR5LYrrz1XiNaDN&autoplay=1&loop=1&controls=0&rel=0"
+        allow="autoplay; encrypted-media"
+        aria-hidden="true"></iframe>
+    </div>
+    <script>
+  window.LEADERBOARD_GROWTH_EFFECTS = [
+    {
+      minGrowth: -1,
+      maxGrowth: 1000,
+      type: 'image',
+      src: 'ice.gif',
+      className: 'fire-ice',
+      label: 'ice',
+      fit: 'cover'
+    },
+    {
+      minGrowth: 25000,
+      maxGrowth: 40000,
+      type: 'image',
+      src: 'quarterbar.webp',
+      className: 'quarter-bar',
+      label: 'quarter-bar',
+      fit: 'cover'
+    }, 
+    {
+      minGrowth: 40000,
+      maxGrowth: 60000,
+      type: 'image',
+      src: 'Half_Bar.png',
+      className: 'half-bar',
+      label: 'half-bar',
+      fit: 'cover'
+    },
+    {
+      minGrowth: 60000,
+      maxGrowth: 75000,
+      type: 'image',
+      src: 'threefourth.webp',
+      className: 'three-fourth',
+      label: 'three-fourth',
+      fit: 'cover'
+    },
+    {
+      minGrowth: 75000,
+      maxGrowth: 100000,
+      type: 'image',
+      src: 'Full_Bar.png',
+      className: 'full-bar',
+      label: 'full-bar',
+      fit: 'cover'
+    },
+    {
+      minGrowth: 100000,
+      maxGrowth: 150000,
+      type: 'image',
+      src: 'orangefirefixed.gif',
+      className: 'orange-fire',
+      label: 'orange-fire',
+      fit: 'contain'
+    },
+    {
+      minGrowth: 150000,
+      maxGrowth: 300000,
+      type: 'image',
+      src: 'redfirefixed.gif',
+      className: 'red-fire',
+      label: 'red-fire',
+      fit: 'contain'
+    },
+    {
+      minGrowth: 300000,
+      maxGrowth: 750000,
+      type: 'image',
+      src: 'yellow_fire.gif',
+      className: 'yellow-fire',
+      label: 'yellow-fire',
+      fit: 'contain'
+    },
+    {
+      minGrowth: 750000,
+      maxGrowth: 1500000,
+      type: 'image',
+      src: 'red_fire.gif',
+      className: 'red-fire2',
+      label: 'red-fire2',
+      fit: 'contain'
+    },
+    {
+      minGrowth: 1500000,
+      maxGrowth: 2500000,
+      type: 'image',
+      src: 'green_fire.gif',
+      className: 'green-fire',
+      label: 'green-fire',
+      fit: 'contain'
+    },
+    {
+      minGrowth: 2500000,
+      maxGrowth: 4000000,
+      type: 'image',
+      src: 'blue_fire.gif',
+      className: 'blue-fire',
+      label: 'blue-fire',
+      fit: 'contain'
+    },
+    {
+      minGrowth: 4000000,
+      maxGrowth: 7500000,
+      type: 'image',
+      src: 'purple_fire.gif',
+      className: 'purple-fire',
+      label: 'purple-fire',
+      fit: 'contain'
+    },
+    {
+      minGrowth: 7500000,
+      maxGrowth: 10000000,
+      type: 'image',
+      src: 'giphy.gif',
+      className: 'aurora',
+      label: 'aurora',
+      fit: 'cover'
+    },
+    {
+      minGrowth: 10000000,
+      maxGrowth: 15000000,
+      type: 'image',
+      src: 'rainbow.gif',
+      className: 'rainbow',
+      label: 'rainbow',
+      fit: 'cover'
+    },
+    {
+      minGrowth: 15000000,
+      maxGrowth: 25000000,
+      type: 'image',
+      src: 'rainring.gif',
+      className: 'rainring',
+      label: 'rainring',
+      fit: 'cover'
+    },
+    {
+      minGrowth: 25000000,
+      maxGrowth: 50000000,
+      type: 'image',
+      src: 'double_rainbow_ring.gif',
+      className: 'drr',
+      label: 'drr',
+      fit: 'cover'
+    },
+    {
+      minGrowth: 50000000,
+      type: 'image',
+      src: 'rainball.gif',
+      className: 'rainball',
+      label: 'rainball',
+      fit: 'cover'
+    }
+  ];
+    </script>
+    <script src="/api-config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/odometer.js/0.4.8/odometer.min.js"></script>
+    <script src="offline-growth.js"></script>
+    <script src="battle-board.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

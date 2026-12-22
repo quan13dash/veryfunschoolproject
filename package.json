@@ -1,0 +1,12 @@
+{
+  "name": "veryfunschoolproject",
+  "version": "1.0.0",
+  "private": true,
+  "main": "api/leaderboard.js",
+  "scripts": {
+    "start": "npx serve .",
+    "worker:dev": "npm --prefix worker run dev",
+    "worker:deploy": "npm --prefix worker run deploy",
+    "worker:types": "npm --prefix worker run typecheck"
+  }
+}
